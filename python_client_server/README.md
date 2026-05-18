@@ -47,6 +47,8 @@ python -m client_server.client
 
 The client opens an interactive prompt. Type a message and press Enter to send it. Type `exit` or `quit` to close the client.
 
+The server stays running, echoes each received line as JSON, logs clients as `ip:port`, and reports both normal client exits and abrupt disconnects.
+
 In VS Code you can also use `Tasks: Run Task` with these tasks:
 
 - `Python: Setup environment`
