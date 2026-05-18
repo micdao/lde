@@ -1,0 +1,6 @@
+{
+	// Why? Use IntelliSense to learn about possible attributes.
+	"python.analysis.extraPaths": [
+		"${workspaceFolder}/src"
+	]
+}

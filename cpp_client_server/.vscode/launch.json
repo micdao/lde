@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug echo client, use existing server",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/Debug/echo_client.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": true
+    },
+    {
+      "name": "Debug echo client, start server first",
+      "type": "cppvsdbg",
+      "request": "launch",
+      // This will start the echo server task before launching the client, ensuring the server is running for the client to connect to.
+      "preLaunchTask": "C++: Start echo server",
+      "program": "${workspaceFolder}/build/Debug/echo_client.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": true
+    }
+  ]
+}

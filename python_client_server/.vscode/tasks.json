@@ -1,0 +1,113 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			// Create the project's build-local virtual environment and install requirements.
+			"label": "Python: Setup environment",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Create build/.venv if needed, then install requirements with that interpreter.
+				"command": "$projectRoot = '${workspaceFolder}'; $venvDir = Join-Path $projectRoot 'build\\.venv'; $python = Join-Path $venvDir 'Scripts\\python.exe'; Set-Location $projectRoot; if (-not (Test-Path $python)) { python -m venv $venvDir; if ($LASTEXITCODE -ne 0) { throw 'Failed to create build\\.venv. Ensure python is installed and on PATH.' } }; & $python -m pip install --upgrade pip; if ($LASTEXITCODE -ne 0) { throw 'Failed to upgrade pip in build\\.venv.' }; & $python -m pip install -r requirements.txt; if ($LASTEXITCODE -ne 0) { throw 'Failed to install requirements.txt into build\\.venv.' }"
+			},
+			"linux": {
+				// Linux equivalent of the environment setup command.
+				"command": "project_root='${workspaceFolder}'; venv_dir='$project_root/build/.venv'; python_bin='$venv_dir/bin/python'; cd \"$project_root\"; if [ ! -x \"$python_bin\" ]; then python3 -m venv \"$venv_dir\" || { echo 'Failed to create build/.venv. Ensure python3 is installed.'; exit 1; }; fi; \"$python_bin\" -m pip install --upgrade pip || { echo 'Failed to upgrade pip in build/.venv.'; exit 1; }; \"$python_bin\" -m pip install -r requirements.txt || { echo 'Failed to install requirements.txt into build/.venv.'; exit 1; }"
+			},
+			"problemMatcher": [],
+			"group": "build",
+			"presentation": {
+				"reveal": "always",
+				"panel": "shared",
+				"focus": true,
+				"clear": false
+			}
+		},
+		{
+			// Start the example TCP server inside this project's virtual environment.
+			"label": "Python: Start TCP server",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Run the server from this project folder with src on PYTHONPATH.
+				"command": "$projectRoot = '${workspaceFolder}'; $python = Join-Path $projectRoot 'build\\.venv\\Scripts\\python.exe'; if (-not (Test-Path $python)) { throw 'Project virtual environment not found at build\\.venv\\Scripts\\python.exe. Run the Setup Python environment task first.' }; $env:PYTHONPATH = Join-Path $projectRoot 'src'; Set-Location $projectRoot; & $python -m client_server.server"
+			},
+			"linux": {
+				// Linux equivalent of the server launch command.
+				"command": "project_root='${workspaceFolder}'; python_bin='$project_root/build/.venv/bin/python'; if [ ! -x \"$python_bin\" ]; then echo 'Project virtual environment not found at build/.venv/bin/python. Run the Setup Python environment task first.'; exit 1; fi; export PYTHONPATH=\"$project_root/src\"; cd \"$project_root\"; \"$python_bin\" -m client_server.server"
+			},
+			// Keep the task alive because the server is long-running.
+			"isBackground": true,
+			"problemMatcher": [] 
+			// LDEV_START: try out this matcher
+			// This task is used as a preLaunchTask, so VS Code requires a valid
+			// problem matcher plus a background section that signals when startup
+			// has completed. We reuse the built-in $tsc matcher as a valid base and
+			// override only the background readiness detection for this Python server.
+			//"problemMatcher": {
+			//	"base": "$tsc",
+			//	"background": {
+			//		"activeOnStart": true,
+			//		"beginsPattern": ".",
+			//		// The task is considered ready once the server prints its listening line.
+			//		"endsPattern": "^tcp server listening on tcp://127\\.0\\.0\\.1:8765$"
+			//	}
+			//},
+			//LDEV_END
+			"group": "none",
+			"presentation": {
+				"reveal": "always",
+				// Reuse one stable terminal for this long-running server task.
+				"panel": "dedicated",
+				"focus": true,
+				"clear": false
+			}
+		},
+		{
+			// Launch one interactive TCP client session.
+			"label": "Python: Run TCP client",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Run the client from this project folder with src on PYTHONPATH.
+				"command": "$projectRoot = '${workspaceFolder}'; $python = Join-Path $projectRoot 'build\\.venv\\Scripts\\python.exe'; if (-not (Test-Path $python)) { throw 'Project virtual environment not found at build\\.venv\\Scripts\\python.exe. Run the Setup Python environment task first.' }; $env:PYTHONPATH = Join-Path $projectRoot 'src'; Set-Location $projectRoot; & $python -m client_server.client"
+			},
+			"linux": {
+				// Linux equivalent of the client launch command.
+				"command": "project_root='${workspaceFolder}'; python_bin='$project_root/build/.venv/bin/python'; if [ ! -x \"$python_bin\" ]; then echo 'Project virtual environment not found at build/.venv/bin/python. Run the Setup Python environment task first.'; exit 1; fi; export PYTHONPATH=\"$project_root/src\"; cd \"$project_root\"; \"$python_bin\" -m client_server.client"
+			},
+			"problemMatcher": [],
+			"group": "none",
+			"presentation": {
+				"reveal": "always",
+				// Open a fresh terminal each time so multiple clients can run at once.
+				"panel": "new",
+				"focus": true,
+				"clear": false
+			}
+		},
+		{
+			// Launch a second interactive TCP client session with a separate task label.
+			"label": "Python: Run TCP client 2",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Run the client from this project folder with src on PYTHONPATH.
+				"command": "$projectRoot = '${workspaceFolder}'; $python = Join-Path $projectRoot 'build\\.venv\\Scripts\\python.exe'; if (-not (Test-Path $python)) { throw 'Project virtual environment not found at build\\.venv\\Scripts\\python.exe. Run the Setup Python environment task first.' }; $env:PYTHONPATH = Join-Path $projectRoot 'src'; Set-Location $projectRoot; & $python -m client_server.client"
+			},
+			"linux": {
+				// Linux equivalent of the client launch command.
+				"command": "project_root='${workspaceFolder}'; python_bin='$project_root/build/.venv/bin/python'; if [ ! -x \"$python_bin\" ]; then echo 'Project virtual environment not found at build/.venv/bin/python. Run the Setup Python environment task first.'; exit 1; fi; export PYTHONPATH=\"$project_root/src\"; cd \"$project_root\"; \"$python_bin\" -m client_server.client"
+			},
+			"problemMatcher": [],
+			"group": "none",
+			"presentation": {
+				"reveal": "always",
+				// Open a fresh terminal for this second client task as well.
+				"panel": "new",
+				"focus": true,
+				"clear": false
+			}
+		}
+	]
+}

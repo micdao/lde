@@ -1,0 +1,93 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			// Generate a clangd compile database using the active Visual Studio toolchain.
+			"label": "C++: Configure clangd database",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				"command": "$projectRoot = '${workspaceFolder}'; Set-Location $projectRoot; & (Join-Path $projectRoot 'scripts\\configure-clangd.ps1')"
+			},
+			"problemMatcher": [],
+			"group": "none",
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"focus": true,
+				"clear": false
+			}
+		},
+		{
+			// Start the example TCP echo server from the built Debug executable.
+			"label": "C++: Start echo server",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Run the server from this project folder using the Visual Studio build output.
+				"command": "$projectRoot = '${workspaceFolder}'; $server = Join-Path $projectRoot 'build\\Debug\\echo_server.exe'; if (-not (Test-Path $server)) { throw 'Build output not found at build\\Debug\\echo_server.exe. Build the project first.' }; Set-Location $projectRoot; & $server"
+			},
+			"linux": {
+				// Linux equivalent of the server launch command.
+				"command": "project_root='${workspaceFolder}'; server_bin='$project_root/build/echo_server'; if [ ! -x \"$server_bin\" ]; then echo 'Build output not found at build/echo_server. Build the project first.'; exit 1; fi; cd \"$project_root\"; \"$server_bin\""
+			},
+			// Keep the task alive because the server is long-running.
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "none",
+			"presentation": {
+				"reveal": "always",
+				// Reuse one stable terminal for this long-running server task.
+				"panel": "dedicated",
+				"focus": true,
+				"clear": false
+			}
+		},
+		{
+			// Launch one interactive echo client session.
+			"label": "C++: Run echo client",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Run the client from this project folder using the Visual Studio build output.
+				"command": "$projectRoot = '${workspaceFolder}'; $client = Join-Path $projectRoot 'build\\Debug\\echo_client.exe'; if (-not (Test-Path $client)) { throw 'Build output not found at build\\Debug\\echo_client.exe. Build the project first.' }; Set-Location $projectRoot; & $client"
+			},
+			"linux": {
+				// Linux equivalent of the client launch command.
+				"command": "project_root='${workspaceFolder}'; client_bin='$project_root/build/echo_client'; if [ ! -x \"$client_bin\" ]; then echo 'Build output not found at build/echo_client. Build the project first.'; exit 1; fi; cd \"$project_root\"; \"$client_bin\""
+			},
+			"problemMatcher": [],
+			"group": "none",
+			"presentation": {
+				"reveal": "always",
+				// Open a fresh terminal each time so multiple clients can run at once.
+				"panel": "new",
+				"focus": true,
+				"clear": false
+			}
+		},
+		{
+			// Launch a second interactive echo client session with a separate task label.
+			"label": "C++: Run echo client 2",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Run the client from this project folder using the Visual Studio build output.
+				"command": "$projectRoot = '${workspaceFolder}'; $client = Join-Path $projectRoot 'build\\Debug\\echo_client.exe'; if (-not (Test-Path $client)) { throw 'Build output not found at build\\Debug\\echo_client.exe. Build the project first.' }; Set-Location $projectRoot; & $client"
+			},
+			"linux": {
+				// Linux equivalent of the client launch command.
+				"command": "project_root='${workspaceFolder}'; client_bin='$project_root/build/echo_client'; if [ ! -x \"$client_bin\" ]; then echo 'Build output not found at build/echo_client. Build the project first.'; exit 1; fi; cd \"$project_root\"; \"$client_bin\""
+			},
+			"problemMatcher": [],
+			"group": "none",
+			"presentation": {
+				"reveal": "always",
+				// Open a fresh terminal for this second client task as well.
+				"panel": "new",
+				"focus": true,
+				"clear": false
+			}
+		}
+	]
+}

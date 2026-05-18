@@ -1,0 +1,16 @@
+[
+  // mostly for overriding vim
+  {
+    "key": "ctrl+alt+i",
+    "command": "editor.action.toggleInlayHints"
+  },
+  // making windows and linux consistent
+  {
+    "key": "alt+left",
+    "command": "workbench.action.navigateBack"
+  },
+  {
+    "key": "alt+right",
+    "command": "workbench.action.navigateForward"
+  }
+]
