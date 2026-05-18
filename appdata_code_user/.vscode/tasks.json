@@ -1,0 +1,37 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			// Export the current VS Code extension list to extensions.txt.
+			"label": "Backup VS Code extensions",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Use the bundled VS Code CLI on Windows.
+				"command": "$codeCli = Join-Path (Split-Path '${execPath}') 'bin\\code.cmd'; & $codeCli --list-extensions | Set-Content '${workspaceFolder}\\extensions.txt'"
+			},
+			"linux": {
+				// Use the bundled VS Code CLI on Linux.
+				"command": "\"$(dirname '${execPath}')/bin/code\" --list-extensions > '${workspaceFolder}/extensions.txt'"
+			},
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			// Reinstall VS Code extensions from extensions.txt.
+			"label": "Restore VS Code extensions",
+			"type": "shell",
+			"command": "",
+			"windows": {
+				// Read each extension id from the backup file and install it.
+				"command": "$codeCli = Join-Path (Split-Path '${execPath}') 'bin\\code.cmd'; if (Test-Path '${workspaceFolder}\\extensions.txt') { Get-Content '${workspaceFolder}\\extensions.txt' | ForEach-Object { & $codeCli --install-extension $_ } } else { Write-Error 'extensions.txt not found in workspace root.' }"
+			},
+			"linux": {
+				// Restore every listed extension with the Linux VS Code CLI.
+				"command": "code_cli=\"$(dirname '${execPath}')/bin/code\"; if [ -f '${workspaceFolder}/extensions.txt' ]; then while IFS= read -r ext; do \"$code_cli\" --install-extension \"$ext\"; done < '${workspaceFolder}/extensions.txt'; else echo 'extensions.txt not found in workspace root.'; exit 1; fi"
+			},
+			"problemMatcher": [],
+			"group": "none"
+		}
+	]
+}
