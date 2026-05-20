@@ -1,0 +1,63 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Python: Debug TCP client",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "client_server.client",
+			"cwd": "${workspaceFolder}",
+			"python": "${workspaceFolder}/build/.venv/Scripts/python.exe",
+			"env": {
+				"PYTHONPATH": "${workspaceFolder}/src"
+			},
+			"console": "integratedTerminal",
+			"justMyCode": true
+		},
+		{
+			"name": "Python: Debug TCP client, extern terminal",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "client_server.client",
+			"cwd": "${workspaceFolder}",
+			"python": "${workspaceFolder}/build/.venv/Scripts/python.exe",
+			"env": {
+				"PYTHONPATH": "${workspaceFolder}/src"
+			},
+			"console": "externalTerminal",
+			"justMyCode": true
+		},
+		{
+			"name": "Python: Debug TCP client, start server first",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "client_server.client",
+			"cwd": "${workspaceFolder}",
+			"python": "${workspaceFolder}/build/.venv/Scripts/python.exe",
+			"env": {
+				"PYTHONPATH": "${workspaceFolder}/src"
+			},
+			"console": "integratedTerminal",
+			"justMyCode": true,
+			// LDEV_START
+			"preLaunchTask": "Python: Start TCP server"
+			// LDEV_END
+		},
+		{
+			"name": "Python: Debug TCP client, start server first, external terminal",
+			"type": "debugpy",
+			"request": "launch",
+			"module": "client_server.client",
+			"cwd": "${workspaceFolder}",
+			"python": "${workspaceFolder}/build/.venv/Scripts/python.exe",
+			"env": {
+				"PYTHONPATH": "${workspaceFolder}/src"
+			},
+			"console": "externalTerminal",
+			"justMyCode": true,
+			// LDEV_START
+			"preLaunchTask": "Python: Start TCP server"
+			// LDEV_END
+		}
+	]
+}

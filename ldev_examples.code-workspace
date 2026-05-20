@@ -5,6 +5,9 @@
 		},
 		{
 			"path": "python_client_server"
+		},
+		{
+			"path": "appdata_code_user"
 		}
 	],
 	"settings": {}

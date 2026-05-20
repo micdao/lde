@@ -11,6 +11,7 @@
     // Vim
     "vim.handleKeys": {
         "<C-h>": false,
+        "<C-p>": false,
         "<C-A-i>": false
     },
 

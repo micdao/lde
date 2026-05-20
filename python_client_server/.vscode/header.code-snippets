@@ -1,0 +1,13 @@
+{
+  "SHS confidential python": {
+    "prefix": "shs_py_confidential_header",
+    "description": "Insert a SHS confidential header",
+    "scope": "python",
+    "body": [
+      "#  ------------------------------------------------------------------------------",
+      "#  Copyright (C) Something Healthy Spoken.",
+      "#  All Rights Reserved. Confidential.",
+      "#  ------------------------------------------------------------------------------"
+    ]
+  }
+}

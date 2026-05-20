@@ -2,11 +2,11 @@ azemoh.one-monokai
 christopherhx.azure-pipelines-vscode-ext
 github.copilot-chat
 heaths.vscode-guid
-llvm-vs-code-extensions.vscode-clangd
 ms-python.debugpy
 ms-python.python
 ms-python.vscode-pylance
 ms-python.vscode-python-envs
+llvm-vs-code-extensions.vscode-clangd
 ms-vscode.cmake-tools
 ms-vscode.cpp-devtools
 ms-vscode.cpptools

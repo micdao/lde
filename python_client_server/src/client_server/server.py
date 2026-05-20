@@ -2,7 +2,6 @@ import asyncio
 
 from client_server.protocol import build_echo_payload
 
-
 def format_remote_address(remote_address: object) -> str:
     if isinstance(remote_address, tuple) and len(remote_address) >= 2:
         return f"{remote_address[0]}:{remote_address[1]}"

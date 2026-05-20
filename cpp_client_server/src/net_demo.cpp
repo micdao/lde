@@ -7,6 +7,8 @@
 
 namespace {
 
+// Feynman
+
 std::string escape_json(const std::string& value) {
     std::ostringstream escaped;
 

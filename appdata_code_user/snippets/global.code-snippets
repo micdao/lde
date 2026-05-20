@@ -1,0 +1,39 @@
+{
+  "C++ Rule of Five": {
+    "prefix": "cpp_rule_of_5",
+    "description": "C++ class skeleton with Rule of Five members",
+    "scope": "cpp",
+    "body": [
+      "class ${1:ClassName} {",
+      "public:",
+      "    ${1:ClassName}() = default;",
+      "    ~${1:ClassName}() = default;",
+      "",
+      "    ${1:ClassName}(const ${1:ClassName}& other) = default;",
+      "    ${1:ClassName}& operator=(const ${1:ClassName}& other) = default;",
+      "",
+      "    ${1:ClassName}(${1:ClassName}&& other) noexcept = default;",
+      "    ${1:ClassName}& operator=(${1:ClassName}&& other) noexcept = default;",
+      "};"
+    ]
+  },
+  "Python Class": {
+    "prefix": "py_class",
+    "description": "Python class skeleton with common dunder methods",
+    "scope": "python",
+    "body": [
+      "class ${1:ClassName}:",
+      "    def __init__(self${2:, value}):",
+      "        ${3:self.value = value}",
+      "",
+      "    def __str__(self):",
+      "        return ${4:f\"${1:ClassName}(value={self.value!r})\"}",
+      "",
+      "    def __repr__(self):",
+      "        return ${5:self.__str__()}",
+      "",
+      "    def __eq__(self, other):",
+      "        return ${6:isinstance(other, ${1:ClassName}) and self.value == other.value}"
+    ]
+  },
+}

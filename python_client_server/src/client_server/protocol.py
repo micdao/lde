@@ -8,4 +8,5 @@ def build_echo_payload(message: str) -> str:
         "length": len(message),
         "timestamp": datetime.now(UTC).isoformat(),
     }
+    # Feynman
     return json.dumps(payload)

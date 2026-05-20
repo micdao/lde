@@ -4,6 +4,18 @@
 #include <iostream>
 #include <string>
 
+class FooBar {
+public:
+    FooBar() = default;
+    ~FooBar() = default;
+
+    FooBar(const FooBar& other) = default;
+    FooBar& operator=(const FooBar& other) = default;
+
+    FooBar(FooBar&& other) noexcept = default;
+    FooBar& operator=(FooBar&& other) noexcept = default;
+};
+
 namespace {
 
 constexpr unsigned short kPort = 8765;
